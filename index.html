@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vertical Densification Portal</title>
+
+    <!-- Responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Leaflet Draw -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+
+    <!-- Leaflet Side-by-Side -->
+    <script src="https://unpkg.com/leaflet-side-by-side@2.0.0/leaflet-side-by-side.js"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Font (like academics template) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- TOP NAVBAR (Academics-style) -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" alt="Vertical Densification Portal Logo" class="logo-img">
+                <span class="logo-text">Vertical Densification Portal</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#Analysis"
+                        onclick="openTab('Analysis',document.querySelector('button[data-tab=Analysis]'))">
+                        Analysis
+                    </a></li>
+                <li><a href="#data-section" onclick="openTab('data',document.querySelector('button[data-tab=data]'))">
+                        Data
+                    </a></li>
+                <li><a href="#contact-section"
+                        onclick="openTab('contact',document.querySelector('button[data-tab=contact]'))">
+                        Contact
+                    </a></li>
+            </ul>
+
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- WELCOME OVERLAY -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <img src="images/logo.png" class="welcome-logo" alt="Vertical Densification Portal">
+            <h1>Vertical Densification Portal</h1>
+            <p>Spatial &amp; Temporal Analysis of Informal Settlements</p>
+            <!-- Enter Portal Button -->
+            <!-- Removed duplicate logic, using the one in script.js to handle click -->
+            <button id="enterPortalBtn" class="hero-btn" style="margin-top:25px;border:none;font-size:1.1rem;">
+                Enter Portal
+            </button>
+        </div>
+    </div>
+
+    <!-- HERO SECTION (Academics-style, customised to your text) -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Vertical Densification and Horizontal Sprawl Analysis</h1>
+            <p>of Informal Settlements in Dapodi, Pune (2010-2024)</p>
+            <!-- Buttons linking to content -->
+            <a href="#data" class="cta-btn" onclick="openTab('data', document.querySelector('button[data-tab=data]'))">
+                Explore the Portal
+            </a>
+        </div>
+
+        <!-- Feature cards (Landing Page Highlights) -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                <h3>Field Survey Data</h3>
+                <p>Building-level heights and attributes captured in-situ.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-cube"></i></div>
+                <h3>3D Building Analysis</h3>
+                <p>Integrated 3D datasets to understand vertical growth.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Temporal Dynamics</h3>
+                <p>Change patterns from 2010, 2017 and 2024 building layers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN APP CONTAINER (Original Portal Layout) -->
+    <div class="container" id="main-content">
+
+        <!-- INTERNAL HEADER BAR (Preserved) -->
+        <header class="header">
+            <div class="header-left" style="display:flex;align-items:center;gap:20px;">
+                <img src="images/logo.png" alt="Vertical Densification Portal Logo" style="height:50px;">
+                <h1>Vertical Densification Portal</h1>
+            </div>
+            <div class="header-right">
+                <p>: Spatial & Temporal Analysis of Informal Settlements :</p>
+            </div>
+        </header>
+
+        <!-- INTERNAL TABS FOR PORTAL -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="Analysis" onclick="openTab('Analysis',this)">ANALYSIS</button>
+
+            <button class="tab" data-tab="data" onclick="openTab('data',this)">DATA</button>
+
+            <button class="tab" data-tab="contact" onclick="openTab('contact',this)">CONTACTS</button>
+        </nav>
+
+        <section class="content">
+
+            <!-- Enhanced About Features Section -->
+            <div class="about-container-centered">
+                <div class="about-features-box">
+                    <div class="about-tabs-header">
+                        <div class="tabs-left">
+                            <button class="about-tab-btn active" onclick="openAboutTab(event,'fieldSurvey')">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                Field Survey Data
+                            </button>
+                            <button class="about-tab-btn" onclick="openAboutTab(event,'3dAnalysis')">
+                                <i class="fa-solid fa-cube"></i>
+                                3D Building Analysis
+                            </button>
+                            <button class="about-tab-btn" onclick="openAboutTab(event,'temporalGrowth')">
+                                <i class="fa-solid fa-chart-line"></i>
+                                Temporal Growth
+                            </button>
+                        </div>
+                        <div class="tabs-right">
+                            <a href="#" class="pdf-btn" title="Download Guide">
+                                <i class="fas fa-arrow-right"></i>
+                                <i class="fas fa-file-pdf"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="about-tabs-body">
+                        <!-- Field Survey Tab -->
+                        <div id="fieldSurvey" class="about-tab-content active">
+                            <div class="tab-image-section">
+                                <img src="images/field_survey.jpg" alt="Field Survey Data" class="feature-img">
+                            </div>
+                            <div class="tab-info-section">
+                                <h3 class="tab-content-title">Primary Field Survey Data</h3>
+                                <p class="tab-description">
+                                    Comprehensive on-ground data collection capturing building-level attributes,
+                                    height measurements, and structural characteristics across the Dapodi settlement.
+                                </p>
+                                <div class="tab-metrics">
+                                    <div class="metric-item">
+                                        <i class="fas fa-building"></i>
+                                        <span class="metric-value">75+</span>
+                                        <span class="metric-label">Buildings Surveyed</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span class="metric-value">2024</span>
+                                        <span class="metric-label">Survey Period</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-ruler-vertical"></i>
+                                        <span class="metric-value">12+</span>
+                                        <span class="metric-label">Attributes Captured</span>
+                                    </div>
+                                </div>
+                                <div class="tab-highlights">
+                                    <p><i class="fas fa-check-circle"></i> GPS-tagged building footprints</p>
+                                    <p><i class="fas fa-check-circle"></i> Floor count and height measurements</p>
+                                    <p><i class="fas fa-check-circle"></i> Construction material classification</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3D Building Analysis Tab -->
+                        <div id="3dAnalysis" class="about-tab-content">
+                            <div class="tab-image-section">
+                                <img src="images/3d_analysis.jpg" alt="3D Building Analysis" class="feature-img">
+                            </div>
+                            <div class="tab-info-section">
+                                <h3 class="tab-content-title">3D Building Models & Analysis</h3>
+                                <p class="tab-description">
+                                    Integration of high-resolution 3D building datasets from Technical University of
+                                    Munich (TUM)
+                                    to analyze vertical growth patterns and volumetric densification.
+                                </p>
+                                <div class="tab-metrics">
+                                    <div class="metric-item">
+                                        <i class="fas fa-database"></i>
+                                        <span class="metric-value">TUM</span>
+                                        <span class="metric-label">Data Source</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-layer-group"></i>
+                                        <span class="metric-value">3D</span>
+                                        <span class="metric-label">Model Type</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-expand-arrows-alt"></i>
+                                        <span class="metric-value">High-Res</span>
+                                        <span class="metric-label">Resolution</span>
+                                    </div>
+                                </div>
+                                <div class="tab-highlights">
+                                    <p><i class="fas fa-check-circle"></i> Building height derivation from 3D models</p>
+                                    <p><i class="fas fa-check-circle"></i> Volumetric analysis for density assessment
+                                    </p>
+                                    <p><i class="fas fa-check-circle"></i> Vertical sprawl pattern identification</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Temporal Growth Tab -->
+                        <div id="temporalGrowth" class="about-tab-content">
+                            <div class="tab-image-section">
+                                <img src="images/temporal_growth.jpg" alt="Temporal Growth" class="feature-img">
+                            </div>
+                            <div class="tab-info-section">
+                                <h3 class="tab-content-title">Temporal Growth Dynamics</h3>
+                                <p class="tab-description">
+                                    Multi-temporal analysis spanning 14 years (2010-2024) to track construction
+                                    patterns,
+                                    building addition rates, and vertical densification trends.
+                                </p>
+                                <div class="tab-metrics">
+                                    <div class="metric-item">
+                                        <i class="fas fa-clock"></i>
+                                        <span class="metric-value">14 Years</span>
+                                        <span class="metric-label">Study Duration</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-calendar-check"></i>
+                                        <span class="metric-value">3 Epochs</span>
+                                        <span class="metric-label">Time Periods</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <i class="fas fa-chart-area"></i>
+                                        <span class="metric-value">+45%</span>
+                                        <span class="metric-label">Height Increase</span>
+                                    </div>
+                                </div>
+                                <div class="tab-highlights">
+                                    <p><i class="fas fa-check-circle"></i> 2010, 2017, 2024 comparative layers</p>
+                                    <p><i class="fas fa-check-circle"></i> Change detection analysis</p>
+                                    <p><i class="fas fa-check-circle"></i> Growth rate and trend projection</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="about-text">
+                <h2>Study Context</h2>
+                <p>
+                    This web-based geospatial portal analyzes vertical growth and densification
+                    in the informal settlements of Dapodi where horizontal expansion is constrained.
+                    By integrating field surveys, GIS layers and 3D building data,
+                    the portal enables evidence-based understanding of vertical urban growth.
+                </p>
+            </section>
+    </div>
+
+    <!-- ABOUT DAPODI TAB -->
+    <div id="Analysis" class="tab-content">
+        <h2 id="dapodi-section" class="section-title">Analysis</h2>
+
+        <div class="about-dapodi-container">
+            <div class="dapodi-map">
+                <img src="images/study_area_map.png" alt="Study Area Map of Dapodi">
+            </div>
+            <div class="dapodi-content">
+                <p>
+                    Dapodi is an urban neighbourhood located in the Pimpri-Chinchwad Municipal Corporation
+                    (PCMC) and Pune
+                    Municipal Corporation (PMC) boundary region of Maharashtra, India. Covering an approximate
+                    area of 3.12
+                    sq. km, Dapodi includes one of Pune’s significant informal settlements, commonly referred to
+                    as the Dapodi
+                    slum. The settlement is situated along the Mula and Pavana river corridors, making it
+                    environmentally
+                    sensitive and prone to issues such as flooding, erosion, and poor drainage.
+                </p>
+                <p>
+                    The slum area is characterised by high population density, closely packed residential
+                    structures,
+                    irregular building patterns, and inadequate access to essential services such as sanitation,
+                    open spaces,
+                    and formal road networks. Dapodi’s strategic position along National Highway 48 (NH-48), the
+                    Pune–Lonavala
+                    railway line, and the metro corridor has attracted continuous migration, increasing housing
+                    demand and
+                    pushing settlement expansion.
+                </p>
+                <p>
+                    Due to limited horizontal space, newer structures often exhibit vertical extensions,
+                    reflecting the
+                    ongoing densification process.
+                </p>
+            </div>
+        </div>
+
+        <!-- Horizontal Sprawl Analysis -->
+        <div class="sprawl-analysis-container" style="margin-top: 40px;">
+            <h3 class="section-title" style="font-size: 1.5rem; border-bottom: 2px solid #E5E7EB;">Horizontal Sprawl
+                Analysis</h3>
+            <div class="charts-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+                <!-- 2010 -->
+                <div class="chart-box"
+                    style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; border: 1px solid #E5E7EB;">
+                    <h4 style="margin-bottom: 15px; color: #4B5563;">LULC Area Distribution – 2010</h4>
+                    <div style="height: 250px;"><canvas id="lulcChart2010"></canvas></div>
+                </div>
+                <!-- 2017 -->
+                <div class="chart-box"
+                    style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; border: 1px solid #E5E7EB;">
+                    <h4 style="margin-bottom: 15px; color: #4B5563;">LULC Area Distribution – 2017</h4>
+                    <div style="height: 250px;"><canvas id="lulcChart2017"></canvas></div>
+                </div>
+                <!-- 2024 -->
+                <div class="chart-box"
+                    style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; border: 1px solid #E5E7EB;">
+                    <h4 style="margin-bottom: 15px; color: #4B5563;">LULC Area Distribution – 2024</h4>
+                    <div style="height: 250px;"><canvas id="lulcChart2024"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vertical Densification Analysis -->
+        <div class="densification-analysis-container" style="margin-top: 40px;">
+            <h3 class="section-title" style="font-size: 1.5rem; border-bottom: 2px solid #E5E7EB;">Vertical
+                Densification
+                Analysis</h3>
+            <div class="chart-box"
+                style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center; border: 1px solid #E5E7EB; margin-top: 20px;">
+                <div style="height: 400px;"><canvas id="verticalDensificationChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATA TAB -->
+    <div id="data" class="tab-content">
+        <h2 id="data-section" class="section-title">Data & GIS Explorer</h2>
+
+        <div class="gis-layout">
+            <!-- Sidebar -->
+            <div class="gis-panel side-panel" id="gisPanel">
+                <div class="panel-header">
+                    <h3>GIS Controls</h3>
+                    <button onclick="togglePanel()" style="background:none;border:none;color:white;cursor:pointer;">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+
+                <div class="panel-content">
+                    <div class="card" style="padding:10px;margin-bottom:20px;">
+                        <h3>Layer Control</h3>
+                        <div class="control-group">
+                            <label class="switch-label"
+                                style="display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer;">
+                                <input type="checkbox" id="swipeModeToggle" onchange="toggleSwipeMode()">
+                                <span>Enable Swipe Mode</span>
+                            </label>
+                        </div>
+
+                        <!-- Standard Single Layer Select -->
+                        <div id="singleLayerControl">
+                            <select id="layerSelect" onchange="changeLayer()"></select>
+                        </div>
+
+                        <!-- Swipe Layer Controls (Hidden by default) -->
+                        <div id="swipeLayerControl" style="display:none; margin-top:10px;">
+                            <label style="font-size:0.85rem;color:#666;">Left Layer (Clip):</label>
+                            <select id="leftLayerSelect" onchange="updateSwipeLayers()"
+                                style="margin-bottom:8px;"></select>
+
+                            <label style="font-size:0.85rem;color:#666;">Right Layer:</label>
+                            <select id="rightLayerSelect" onchange="updateSwipeLayers()"></select>
+                        </div>
+                    </div>
+
+                    <div id="analysisContent">
+                        <div class="card" style="padding:10px;">
+                            <h3>Legend</h3>
+                            <div id="dynamicLegend"></div>
+                        </div>
+
+                        <!-- Layer Statistics Chart -->
+                        <div class="card" id="layerStatsCard" style="padding:10px; display:none;">
+                            <h3>Layer Statistics</h3>
+                            <div class="chart-wrapper" style="height: 250px;">
+                                <canvas id="layerStatsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card" style="padding:10px;">
+                            <h3>Selection Stats</h3>
+                            <p style="font-size:0.9rem;">Draw an area to see stats.</p>
+
+                            <div class="chart-wrapper">
+                                <canvas id="heightChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- ADVANCED PLOTTING SECTION -->
+                        <div id="advancedPlotting" style="margin-top:20px;">
+                            <!-- Multi-Layer Comparison -->
+                            <div class="card" style="padding:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <h3>Compare Layers</h3>
+                                    <button onclick="downloadChart('comparison')"
+                                        style="background:none;border:none;cursor:pointer;color:#2563EB;"
+                                        title="Download Chart">
+                                        <i class="fa-solid fa-download"></i>
+                                    </button>
+                                </div>
+                                <div style="margin-bottom:10px;">
+                                    <label style="font-size:0.85rem;display:block;margin-bottom:5px;">
+                                        <input type="checkbox" value="buildings_2010"
+                                            onchange="updateComparisonSelection()"> Buildings 2010
+                                    </label>
+                                    <label style="font-size:0.85rem;display:block;margin-bottom:5px;">
+                                        <input type="checkbox" value="buildings_2017"
+                                            onchange="updateComparisonSelection()"> Buildings 2017
+                                    </label>
+                                    <label style="font-size:0.85rem;display:block;margin-bottom:5px;">
+                                        <input type="checkbox" value="buildings_2024"
+                                            onchange="updateComparisonSelection()"> Buildings 2024
+                                    </label>
+                                </div>
+                                <div class="chart-wrapper" style="height: 250px;">
+                                    <canvas id="comparisonChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Time-Series Analysis -->
+                            <div class="card" style="padding:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <h3>Temporal Analysis</h3>
+                                    <button onclick="downloadChart('timeseries')"
+                                        style="background:none;border:none;cursor:pointer;color:#2563EB;"
+                                        title="Download Chart">
+                                        <i class="fa-solid fa-download"></i>
+                                    </button>
+                                </div>
+                                <select id="timeSeriesMetric" onchange="updateTimeSeriesChart()"
+                                    style="margin-bottom:10px;width:100%;">
+                                    <option value="avgHeight">Average Building Height</option>
+                                    <option value="buildingCount">Total Building Count</option>
+                                    <option value="tallBuildings">Buildings > 9m</option>
+                                </select>
+                                <div class="chart-wrapper" style="height: 250px;">
+                                    <canvas id="timeSeriesChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Custom Plot Builder -->
+                            <div class="card" style="padding:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <h3>Custom Plot Builder</h3>
+                                    <button onclick="downloadChart('custom')"
+                                        style="background:none;border:none;cursor:pointer;color:#2563EB;"
+                                        title="Download Chart">
+                                        <i class="fa-solid fa-download"></i>
+                                    </button>
+                                </div>
+                                <div style="margin-bottom:10px;">
+                                    <label style="font-size:0.85rem;display:block;margin-bottom:3px;">X-Axis:</label>
+                                    <select id="customXAxis" style="width:100%;margin-bottom:8px;">
+                                        <option value="heightClass">Height Class</option>
+                                        <option value="year">Year</option>
+                                        <option value="floors">Floor Count</option>
+                                    </select>
+
+                                    <label style="font-size:0.85rem;display:block;margin-bottom:3px;">Y-Axis:</label>
+                                    <select id="customYAxis" style="width:100%;margin-bottom:8px;">
+                                        <option value="count">Building Count</option>
+                                        <option value="percentage">Percentage</option>
+                                    </select>
+
+                                    <label style="font-size:0.85rem;display:block;margin-bottom:3px;">Chart
+                                        Type:</label>
+                                    <select id="customChartType" style="width:100%;margin-bottom:8px;">
+                                        <option value="bar">Bar Chart</option>
+                                        <option value="line">Line Chart</option>
+                                        <option value="scatter">Scatter Plot</option>
+                                    </select>
+
+                                    <button onclick="generateCustomPlot()"
+                                        style="width:100%;padding:8px;background:#2563EB;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:500;">
+                                        Generate Plot
+                                    </button>
+                                </div>
+                                <div class="chart-wrapper" style="height: 250px;">
+                                    <canvas id="customPlotChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-wrapper">
+                <button class="panel-toggle" onclick="togglePanel()">
+                    <i class="fa-solid fa-layer-group"></i> Layers
+                </button>
+                <div id="map"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT TAB -->
+    <div id="contact" class="tab-content">
+        <h2 id="contact-section" class="section-title">Contact</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>LinkedIn</h3>
+                <p>
+                    <a href="https://linkedin.com/in/sejal-shirwadkar-2a42b91a8" target="_blank">Sejal
+                        Shirwadkar</a>
+                </p>
+            </div>
+            <div class="contact-card">
+                <h3>GitHub</h3>
+                <p>
+                    <a href="https://github.com/Sejal690" target="_blank">Sejal690</a>
+                </p>
+            </div>
+            <div class="contact-card">
+                <h3>Email</h3>
+                <p>
+                    <a href="mailto:shirwadkarsejal@gmail.com" target="_blank">shirwadkarsejal@gmail.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    </section>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
